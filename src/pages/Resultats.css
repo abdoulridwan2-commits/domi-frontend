@@ -1,26 +1,54 @@
+/* ================================
+   EN-TÊTE DE LA PAGE DES ANNONCES
+================================ */
+
+.resultats {
+  min-height: 100vh;
+  background: #f9f8fc;
+}
+
 .resultats-tete {
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  background: linear-gradient(135deg, #44366f 0%, #65539b 100%);
   color: #fff;
-  border-radius: 0 0 32px 32px;
-  padding: 20px 0 84px;
+  padding: 22px 0 100px;
+  border-radius: 0 0 36px 36px;
+}
+
+.resultats-tete .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .resultats-tete h1 {
-  font-size: clamp(26px, 5vw, 40px);
-  letter-spacing: -0.5px;
-  margin-top: 28px;
+  font-family: var(--font-title);
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  margin-top: 42px;
+  margin-bottom: 8px;
 }
+
+.resultats-tete .btn {
+  border-radius: 14px;
+}
+
+/* ================================
+   ZONE DES FILTRES
+================================ */
 
 .filtres {
   position: relative;
-  margin-top: -56px;
+  margin-top: -62px;
   background: #fff;
+  border: 1px solid #eae6f2;
   border-radius: 24px;
-  padding: 16px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 16px 40px rgba(91, 91, 214, 0.2);
+  gap: 18px;
+  box-shadow: 0 14px 38px rgba(49, 36, 83, 0.09);
 }
 
 .filtre-ligne {
@@ -33,97 +61,200 @@
 .filtre-ligne input,
 .filtre-ligne select {
   flex: 1 1 180px;
-  height: 52px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--sand);
+  min-width: 0;
+  height: 50px;
+  border: 1px solid #e8e4f0;
+  border-radius: 13px;
+  background: #f9f8fc;
   padding: 0 16px;
-  outline: 0;
+  color: #29243a;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
+
+.filtre-ligne input:focus,
+.filtre-ligne select:focus {
+  border-color: #7566b5;
+  box-shadow: 0 0 0 3px rgba(117, 102, 181, 0.12);
+}
+
+/* Boutons Tout, Louer, Acheter */
+
+.filtre-ligne .bascule {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: #f1eff8;
+  border-radius: 13px;
+}
+
+.filtre-ligne .bascule button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #716b80;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtre-ligne .bascule button.actif {
+  background: #44366f;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(68, 54, 111, 0.2);
+}
+
+/* Catégories */
 
 .chips {
   display: flex;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
+  padding-top: 15px;
+  border-top: 1px solid #f0edf5;
 }
 
 .chip {
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  min-height: 39px;
+  padding: 0 17px;
+  border: 1px solid #e8e4f0;
+  border-radius: 11px;
   background: #fff;
-  font-size: 14px;
-  font-weight: 600;
+  color: #625c70;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  border-color: #7566b5;
+  color: #44366f;
 }
 
 .chip.actif {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+  background: #f0edfa;
+  border-color: #dcd5f0;
+  color: #44366f;
 }
 
+/* ================================
+   LISTE DES ANNONCES
+================================ */
+
 .liste {
-  margin-top: 28px;
+  margin-top: 36px;
+  padding-bottom: 60px;
 }
 
 .liste-tete {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .liste-tete p {
   margin: 0;
-  font-weight: 700;
+  color: #29243a;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .lien {
   border: 0;
   background: transparent;
-  color: var(--blue);
-  font-weight: 700;
+  color: #65539b;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
 }
 
+.lien:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   AUCUN RÉSULTAT
+================================ */
+
 .vide {
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid #eae6f2;
   border-radius: 24px;
-  padding: 40px 20px;
+  padding: 55px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 48px;
 }
 
 .vide h2 {
-  font-size: 20px;
+  color: #29243a;
+  font-size: 21px;
 }
 
 .vide p {
   margin: 0 0 12px;
-  color: var(--muted);
+  color: #777187;
+  line-height: 1.6;
+}
+
+/* ================================
+   RESPONSIVE : TABLETTES ET MOBILES
+================================ */
+
+@media (max-width: 820px) {
+  .resultats-tete {
+    padding-bottom: 88px;
+  }
+
+  .filtres {
+    margin-top: -54px;
+  }
 }
 
 @media (max-width: 640px) {
   .resultats-tete {
-    padding: 16px 0 72px;
-    border-radius: 0 0 24px 24px;
+    padding: 17px 0 78px;
+    border-radius: 0 0 26px 26px;
   }
 
   .resultats-tete h1 {
-    margin-top: 22px;
+    margin-top: 32px;
+    font-size: 30px;
+  }
+
+  .resultats-tete .topbar {
+    gap: 10px;
+  }
+
+  .resultats-tete .topbar .btn {
+    padding: 11px 13px;
+    font-size: 12px;
   }
 
   .filtres {
     margin-top: -48px;
-    padding: 12px;
+    padding: 15px;
     border-radius: 20px;
+    gap: 14px;
+  }
+
+  .filtre-ligne {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .filtre-ligne .bascule {
@@ -135,13 +266,32 @@
     padding: 0 10px;
   }
 
+  .filtre-ligne input,
+  .filtre-ligne select {
+    width: 100%;
+    flex: auto;
+  }
+
   .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
   }
 
   .chip {
     flex-shrink: 0;
+  }
+
+  .liste {
+    margin-top: 27px;
+  }
+
+  .liste-tete p {
+    font-size: 15px;
+  }
+
+  .vide {
+    padding: 40px 16px;
   }
 }
