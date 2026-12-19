@@ -1,15 +1,20 @@
 :root {
-  --forest: #0a3d2e;
-  --green: #0e6b4a;
-  --mint: #e3f1ea;
-  --sand: #faf5ec;
-  --sand-dark: #f1eadb;
-  --orange: #f5a524;
-  --ink: #1b1a17;
-  --muted: #5f5a50;
-  --line: #ede5d3;
+  --blue: #1a5cff;
+  --blue-dark: #0b3fd1;
+  --blue-soft: #e6eeff;
+  --sand: #f5f8ff;
+  --sand-dark: #e8eefc;
+  --orange: #ffb020;
+  --ink: #111827;
+  --muted: #5b6475;
+  --line: #e1e8f7;
   --font-title: "Sora", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* anciens noms, pour ne pas casser les fichiers existants */
+  --forest: var(--blue);
+  --green: var(--blue);
+  --mint: var(--blue-soft);
 }
 
 * {
@@ -27,12 +32,14 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 h1,
 h2,
 h3 {
   font-family: var(--font-title);
   margin: 0;
 }
+
 button,
 input,
 select,

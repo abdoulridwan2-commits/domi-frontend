@@ -5,7 +5,7 @@
 }
 
 .hero {
-  background: var(--forest);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
   color: #fff;
   border-radius: 0 0 32px 32px;
   padding: 20px 0 84px;
@@ -20,7 +20,7 @@
 }
 
 .hero p {
-  color: #cfe6da;
+  color: #dbe6ff;
   font-size: 17px;
   margin: 12px 0 0;
   max-width: 480px;
@@ -63,7 +63,7 @@
 
 .btn-orange {
   background: var(--orange);
-  color: var(--forest);
+  color: #1b1300;
 }
 
 .recherche {
@@ -76,7 +76,7 @@
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  box-shadow: 0 16px 40px rgba(10, 61, 46, 0.16);
+  box-shadow: 0 16px 40px rgba(26, 92, 255, 0.22);
 }
 
 .recherche input {
@@ -108,7 +108,7 @@
 }
 
 .bascule .actif {
-  background: var(--forest);
+  background: var(--blue);
   color: #fff;
 }
 
@@ -138,13 +138,70 @@
 }
 
 .section-tete a {
-  color: var(--green);
+  color: var(--blue);
   font-weight: 700;
 }
 
 .grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 20px;
   padding-bottom: 48px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 16px 0 72px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero h1 {
+    margin-top: 24px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .topbar .btn {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .recherche {
+    margin-top: -48px;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .bascule {
+    width: 100%;
+  }
+
+  .bascule button {
+    flex: 1;
+  }
+
+  .recherche input {
+    flex: 1 1 100%;
+  }
+
+  .recherche .btn {
+    width: 100%;
+  }
+
+  .types {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .type {
+    flex-shrink: 0;
+  }
 }
