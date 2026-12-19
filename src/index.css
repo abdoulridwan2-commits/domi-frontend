@@ -1,13 +1,13 @@
 :root {
-  --blue: #1a5cff;
-  --blue-dark: #0b3fd1;
-  --blue-soft: #e6eeff;
-  --sand: #f5f8ff;
-  --sand-dark: #e8eefc;
+  --blue: #5b5bd6;
+  --blue-dark: #7c5cf0;
+  --blue-soft: #eeeeff;
+  --sand: #f7f7fe;
+  --sand-dark: #ececfb;
   --orange: #ffb020;
-  --ink: #111827;
-  --muted: #5b6475;
-  --line: #e1e8f7;
+  --ink: #1a1b2e;
+  --muted: #5d6078;
+  --line: #e4e4f5;
   --font-title: "Sora", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 

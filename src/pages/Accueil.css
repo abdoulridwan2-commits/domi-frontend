@@ -20,7 +20,7 @@
 }
 
 .hero p {
-  color: #dbe6ff;
+  color: #e8e8ff;
   font-size: 17px;
   margin: 12px 0 0;
   max-width: 480px;
@@ -76,7 +76,7 @@
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  box-shadow: 0 16px 40px rgba(26, 92, 255, 0.22);
+  box-shadow: 0 16px 40px rgba(91, 91, 214, 0.2);
 }
 
 .recherche input {
