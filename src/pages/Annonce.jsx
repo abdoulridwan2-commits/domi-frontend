@@ -1,11 +1,12 @@
 ﻿import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { annonces, formatPrix } from "../data/annonces";
+import { formatPrix } from "../data/annonces";
+import { lireAnnonces } from "../data/store";
 import "./Annonce.css";
 
 export default function Annonce() {
   const { id } = useParams();
-  const annonce = annonces.find((a) => a.id === Number(id));
+  const annonce = lireAnnonces().find((a) => a.id === Number(id));
   const [indexPhoto, setIndexPhoto] = useState(0);
 
   if (!annonce) {
@@ -45,7 +46,12 @@ export default function Annonce() {
     });
   if (annonce.titreFoncier)
     caracteristiques.push({
-      valeur: annonce.titreFoncier === "oui" ? "Oui" : "Non",
+      valeur:
+        annonce.titreFoncier === "oui"
+          ? "Oui"
+          : annonce.titreFoncier === "non"
+            ? "Non"
+            : "En cours",
       label: "titre foncier",
     });
 
@@ -87,7 +93,7 @@ export default function Annonce() {
             <div className="miniatures">
               {annonce.photos.map((src, i) => (
                 <button
-                  key={src}
+                  key={i}
                   type="button"
                   aria-label={`Photo ${i + 1}`}
                   className={i === indexPhoto ? "actif" : ""}
