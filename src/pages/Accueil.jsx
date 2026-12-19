@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { annonces } from "../data/annonces";
+import { annonces, VILLE } from "../data/annonces";
 import CarteAnnonce from "../components/CarteAnnonce";
 import "./Accueil.css";
 
@@ -31,7 +31,7 @@ export default function Accueil() {
               Publier une annonce
             </Link>
           </div>
-          <h1>Trouve ton chez-toi à Lomé</h1>
+          <h1>Trouve ton chez-toi à {VILLE}</h1>
           <p>
             Maisons, chambres-salons, boutiques et terrains à louer ou à vendre.
           </p>
@@ -58,7 +58,7 @@ export default function Accueil() {
         <input
           type="text"
           aria-label="Quartier"
-          placeholder="Quartier, ex. Agoè, Tokoin"
+          placeholder="Quartier, ex. Tomdé, Kpéwa"
           value={quartier}
           onChange={(e) => setQuartier(e.target.value)}
         />

@@ -1,12 +1,14 @@
+export const VILLE = "Kara";
+
 export const annonces = [
   {
     id: 1,
     titre: "Maison 4 pièces avec cour",
     type: "Maison",
     operation: "louer",
-    quartier: "Tokoin",
-    ville: "Lomé",
-    prix: 120000,
+    quartier: "Tomdé",
+    ville: VILLE,
+    prix: 60000,
     chambres: 3,
     douches: 2,
     description:
@@ -20,9 +22,9 @@ export const annonces = [
     titre: "Chambre-salon moderne",
     type: "Chambre-salon",
     operation: "louer",
-    quartier: "Agoè",
-    ville: "Lomé",
-    prix: 30000,
+    quartier: "Kpéwa",
+    ville: VILLE,
+    prix: 20000,
     chambres: 1,
     douches: 1,
     description:
@@ -36,9 +38,9 @@ export const annonces = [
     titre: "Boutique sur grande route",
     type: "Boutique",
     operation: "louer",
-    quartier: "Hédzranawoé",
-    ville: "Lomé",
-    prix: 60000,
+    quartier: "Kara-Sud",
+    ville: VILLE,
+    prix: 40000,
     description:
       "Boutique bien placée sur la grande route, avec forte circulation.",
     photos: [],
@@ -54,9 +56,9 @@ export const annonces = [
     titre: "Terrain 600 m², titre foncier",
     type: "Terrain",
     operation: "vendre",
-    quartier: "Adidogomé",
-    ville: "Lomé",
-    prix: 8500000,
+    quartier: "Dongoyo",
+    ville: VILLE,
+    prix: 3500000,
     superficie: 600,
     titreFoncier: "oui",
     description: "Terrain plat et bien situé, titre foncier disponible.",
