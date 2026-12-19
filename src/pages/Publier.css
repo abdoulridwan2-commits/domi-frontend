@@ -1,0 +1,194 @@
+.publier-tete {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: #fff;
+  border-radius: 0 0 32px 32px;
+  padding: 20px 0 84px;
+}
+
+.publier-tete h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  letter-spacing: -0.5px;
+  margin-top: 28px;
+}
+
+.publier-tete p {
+  margin: 8px 0 0;
+  color: #e8e8ff;
+}
+
+.formulaire {
+  position: relative;
+  max-width: 760px;
+  margin-top: -52px;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulaire > .bascule {
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(91, 91, 214, 0.2);
+  border-radius: 18px;
+}
+
+.formulaire > .bascule button {
+  flex: 1;
+}
+
+.bloc {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bloc h2 {
+  font-size: 18px;
+}
+
+.bloc small {
+  color: var(--muted);
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.photo-apercu,
+.photo-ajout {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.photo-apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-apercu button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-ajout {
+  border: 2px dashed var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.photo-ajout input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.champ span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sand);
+  padding: 14px 16px;
+  outline: 0;
+}
+
+.champ input,
+.champ select {
+  height: 50px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.champ textarea {
+  resize: vertical;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  border-color: var(--blue);
+}
+
+.ligne {
+  display: flex;
+  gap: 12px;
+}
+
+.erreur {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fde8e8;
+  color: #9b1c1c;
+  font-weight: 600;
+}
+
+.envoyer {
+  height: 56px;
+  font-size: 16px;
+}
+
+.envoyer:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 640px) {
+  .publier-tete {
+    padding: 16px 0 72px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .ligne {
+    flex-direction: column;
+  }
+
+  .photo-apercu,
+  .photo-ajout {
+    width: calc(33.333% - 7px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
