@@ -1,5 +1,3 @@
-import { annonces as annoncesDeTest } from "./annonces";
-
 const CLE = "domi_annonces";
 
 function lireLocales() {
@@ -10,9 +8,9 @@ function lireLocales() {
   }
 }
 
-// les annonces publiées d'abord, puis celles de test
+// uniquement les annonces publiées, les plus récentes d'abord
 export function lireAnnonces() {
-  return [...lireLocales(), ...annoncesDeTest];
+  return lireLocales();
 }
 
 // peut lever une erreur si le navigateur est plein

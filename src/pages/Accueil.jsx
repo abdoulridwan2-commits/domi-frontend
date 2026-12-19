@@ -88,11 +88,22 @@ export default function Accueil() {
           <h2>À la une</h2>
           <Link to="/annonces">Voir tout</Link>
         </div>
-        <div className="grille">
-          {annonces.map((a) => (
-            <CarteAnnonce key={a.id} annonce={a} />
-          ))}
-        </div>
+
+        {annonces.length > 0 ? (
+          <div className="grille">
+            {annonces.map((a) => (
+              <CarteAnnonce key={a.id} annonce={a} />
+            ))}
+          </div>
+        ) : (
+          <div className="vide-accueil">
+            <h3>Aucune annonce pour le moment</h3>
+            <p>Sois le premier à publier un bien à {VILLE}.</p>
+            <Link to="/publier" className="btn btn-orange">
+              Publier une annonce
+            </Link>
+          </div>
+        )}
       </section>
     </div>
   );
