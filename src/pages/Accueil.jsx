@@ -55,13 +55,19 @@ const RAISONS = [
 export default function Accueil() {
   const navigate = useNavigate();
   const annonces = lireAnnonces();
+
   const [operation, setOperation] = useState("louer");
   const [quartier, setQuartier] = useState("");
 
   const rechercher = (e) => {
     e.preventDefault();
+
     const params = new URLSearchParams({ operation });
-    if (quartier.trim()) params.set("quartier", quartier.trim());
+
+    if (quartier.trim()) {
+      params.set("quartier", quartier.trim());
+    }
+
     navigate(`/annonces?${params}`);
   };
 
@@ -69,76 +75,142 @@ export default function Accueil() {
 
   return (
     <div className="accueil">
-      <header className="hero">
-        <div className="conteneur">
-          <div className="topbar">
-            <span className="logo">
-              Domi
-              <i />
-            </span>
-            <Link to="/publier" className="btn btn-orange">
-              Publier une annonce
-            </Link>
-          </div>
+      {/* Navigation principale */}
+      <header className="navigation">
+        <div className="conteneur navigation-interieur">
+          <Link to="/" className="logo">
+            Domi<span>.</span>
+          </Link>
 
-          <span className="pastille">
-            <Icone nom="pin" taille={14} />
-            Immobilier à {VILLE}
-          </span>
-          <h1>Trouve ton chez-toi à {VILLE}</h1>
-          <p>
-            Maisons, chambres-salons, boutiques et terrains à louer ou à vendre,
-            publiés par des professionnels vérifiés.
-          </p>
+          <nav className="navigation-liens" aria-label="Navigation principale">
+            <Link to="/">Accueil</Link>
+            <Link to="/annonces">Annonces</Link>
+            <a href="#types">Catégories</a>
+            <a href="#comment-ca-marche">Comment ça marche</a>
+          </nav>
 
-          <ul className="points">
-            <li>
-              <Icone nom="verifie" taille={16} />
-              Annonces vérifiées
-            </li>
-            <li>
-              <Icone nom="camera" taille={16} />
-              Photos et vidéos réelles
-            </li>
-            <li>
-              <Icone nom="chat" taille={16} />
-              Contact direct
-            </li>
-          </ul>
+          <Link to="/publier" className="btn btn-principal">
+            Déposer une annonce
+            <Icone nom="fleche" taille={17} />
+          </Link>
         </div>
       </header>
 
+      {/* Section principale */}
+      <section className="hero">
+        <div className="conteneur hero-interieur">
+          <div className="hero-contenu">
+            <span className="pastille">
+              <Icone nom="pin" taille={15} />
+              Votre immobilier à {VILLE}
+            </span>
+
+            <h1>
+              Trouvez le bon bien immobilier à <span>{VILLE}.</span>
+            </h1>
+
+            <p className="hero-description">
+              Découvrez des maisons, chambres-salons, boutiques et terrains à
+              louer ou à vendre. Trouvez votre prochain chez-vous en toute
+              simplicité.
+            </p>
+
+            <div className="hero-actions">
+              <Link to="/annonces" className="btn btn-principal">
+                Explorer les annonces
+                <Icone nom="fleche" taille={17} />
+              </Link>
+
+              <span className="hero-note">
+                <Icone nom="verifie" taille={17} />
+                Des annonces à découvrir à {VILLE}
+              </span>
+            </div>
+
+            <div className="hero-statistiques">
+              <div>
+                <strong>{annonces.length}</strong>
+                <span>Annonces disponibles</span>
+              </div>
+              <div>
+                <strong>4</strong>
+                <span>Types de biens</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visuel">
+            <img
+              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
+              alt="Belle maison moderne avec jardin"
+            />
+
+            <div className="hero-image-badge">
+              <span className="hero-image-icone">
+                <Icone nom="verifie" taille={20} />
+              </span>
+              <div>
+                <strong>Votre prochain chez-vous</strong>
+                <span>Commencez votre recherche</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recherche immobilière */}
       <form className="recherche conteneur" onSubmit={rechercher}>
-        <div className="bascule">
-          <button
-            type="button"
-            className={operation === "louer" ? "actif" : ""}
-            onClick={() => setOperation("louer")}
-          >
-            Louer
-          </button>
-          <button
-            type="button"
-            className={operation === "vendre" ? "actif" : ""}
-            onClick={() => setOperation("vendre")}
-          >
-            Acheter
+        <div className="recherche-entete">
+          <strong>Que recherchez-vous ?</strong>
+          <span>Quelques critères pour commencer</span>
+        </div>
+
+        <div className="recherche-champs">
+          <div className="bascule">
+            <button
+              type="button"
+              className={operation === "louer" ? "actif" : ""}
+              onClick={() => setOperation("louer")}
+            >
+              Louer
+            </button>
+
+            <button
+              type="button"
+              className={operation === "vendre" ? "actif" : ""}
+              onClick={() => setOperation("vendre")}
+            >
+              Acheter
+            </button>
+          </div>
+
+          <div className="recherche-quartier">
+            <Icone nom="pin" taille={19} />
+            <input
+              type="text"
+              aria-label="Quartier"
+              placeholder="Quartier, ex. Tomdé, Kpéwa"
+              value={quartier}
+              onChange={(e) => setQuartier(e.target.value)}
+            />
+          </div>
+
+          <button type="submit" className="btn btn-principal">
+            <Icone nom="recherche" taille={18} />
+            Rechercher
           </button>
         </div>
-        <input
-          type="text"
-          aria-label="Quartier"
-          placeholder="Quartier, ex. Tomdé, Kpéwa"
-          value={quartier}
-          onChange={(e) => setQuartier(e.target.value)}
-        />
-        <button type="submit" className="btn btn-orange">
-          <Icone nom="recherche" taille={18} />
-          Rechercher
-        </button>
       </form>
 
-      <section className="conteneur section">
+      {/* Catégories */}
+      <section className="conteneur section" id="types">
+        <div className="section-tete">
+          <div>
+            <h2>Explorez par catégorie</h2>
+            <p>Découvrez les différents types de biens disponibles.</p>
+          </div>
+        </div>
+
         <div className="categories">
           {TYPES.map((t) => (
             <Link
@@ -158,11 +230,16 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="conteneur section">
+      {/* Annonces à la une */}
+      <section className="conteneur section" id="annonces">
         <div className="section-tete">
-          <h2>À la une</h2>
+          <div>
+            <h2>Les annonces à la une</h2>
+            <p>Découvrez les biens immobiliers disponibles.</p>
+          </div>
+
           <Link to="/annonces" className="voir-tout">
-            Voir tout
+            Voir toutes les annonces
             <Icone nom="fleche" taille={16} />
           </Link>
         </div>
@@ -177,18 +254,20 @@ export default function Accueil() {
           <div className="vide-accueil">
             <h3>Aucune annonce pour le moment</h3>
             <p>Les premières annonces arrivent bientôt à {VILLE}.</p>
-            <Link to="/publier" className="btn btn-orange">
+            <Link to="/publier" className="btn btn-principal">
               Publier une annonce
             </Link>
           </div>
         )}
       </section>
 
-      <section className="conteneur section">
+      {/* Fonctionnement */}
+      <section className="conteneur section" id="comment-ca-marche">
         <div className="section-titre">
-          <h2>Comment ça marche</h2>
-          <p>Trois étapes pour trouver ton prochain chez-toi.</p>
+          <h2>Comment ça marche ?</h2>
+          <p>Trois étapes pour trouver votre prochain chez-vous.</p>
         </div>
+
         <div className="etapes">
           {ETAPES.map((e, i) => (
             <div key={e.titre} className="etape">
@@ -200,11 +279,15 @@ export default function Accueil() {
         </div>
       </section>
 
+      {/* Avantages */}
       <section className="conteneur section">
         <div className="section-titre">
-          <h2>Pourquoi Domi</h2>
-          <p>Une plateforme pensée pour la confiance.</p>
+          <h2>Pourquoi choisir Domi ?</h2>
+          <p>
+            Une plateforme pensée pour faciliter votre recherche immobilière.
+          </p>
         </div>
+
         <div className="raisons">
           {RAISONS.map((r) => (
             <div key={r.titre} className="raison">
@@ -218,17 +301,20 @@ export default function Accueil() {
         </div>
       </section>
 
+      {/* Appel à l'action */}
       <section className="conteneur section">
         <div className="cta">
           <div>
-            <h2>Propriétaire, agent ou démarcheur ?</h2>
+            <h2>Vous avez un bien à proposer ?</h2>
             <p>
-              Crée ton compte professionnel, fais vérifier ton identité et
-              publie tes biens avec photos et vidéos.
+              Publiez votre annonce sur Domi et faites découvrir votre bien aux
+              personnes qui recherchent un logement ou un espace à {VILLE}.
             </p>
           </div>
-          <Link to="/publier" className="btn btn-orange">
-            Publier une annonce
+
+          <Link to="/publier" className="btn btn-cta">
+            Déposer une annonce
+            <Icone nom="fleche" taille={17} />
           </Link>
         </div>
       </section>
