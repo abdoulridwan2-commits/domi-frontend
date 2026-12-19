@@ -1,72 +1,127 @@
+/* =========================================
+   PAGE PUBLICATION - DOMI
+========================================= */
+
+.publier {
+  min-height: 100vh;
+  background: var(--sand);
+  color: var(--ink);
+}
+
+/* En-tête */
+
 .publier-tete {
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  background: linear-gradient(135deg, #44366f 0%, #7566b5 100%);
   color: #fff;
-  border-radius: 0 0 32px 32px;
-  padding: 20px 0 84px;
+  border-radius: 0 0 34px 34px;
+  padding: 22px 0 92px;
 }
 
 .publier-tete h1 {
-  font-size: clamp(26px, 5vw, 40px);
-  letter-spacing: -0.5px;
-  margin-top: 28px;
+  font-family: var(--font-title);
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-top: 30px;
 }
 
 .publier-tete p {
-  margin: 8px 0 0;
-  color: #e8e8ff;
+  margin: 10px 0 0;
+  color: #eae6f7;
+  font-size: 15px;
+  line-height: 1.6;
 }
+
+/* Formulaire principal */
 
 .formulaire {
   position: relative;
-  max-width: 760px;
-  margin-top: -52px;
-  padding-bottom: 56px;
+  max-width: 780px;
+  margin-top: -58px;
+  padding-bottom: 65px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
+
+/* Choix louer / vendre */
 
 .formulaire > .bascule {
   background: #fff;
-  box-shadow: 0 16px 40px rgba(91, 91, 214, 0.2);
+  padding: 7px;
+  box-shadow: 0 12px 35px rgba(68, 54, 111, 0.14);
+  border: 1px solid var(--line);
   border-radius: 18px;
+  display: flex;
+  gap: 6px;
 }
 
 .formulaire > .bascule button {
   flex: 1;
+  min-height: 48px;
+  border-radius: 13px;
+  font-weight: 800;
+  transition: all 0.2s ease;
 }
+
+.formulaire > .bascule button:not(.actif) {
+  background: transparent;
+  color: var(--muted);
+}
+
+.formulaire > .bascule button.actif {
+  background: var(--forest);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(68, 54, 111, 0.2);
+}
+
+/* Sections */
 
 .bloc {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 20px;
+  border-radius: 23px;
+  padding: 25px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 17px;
+  box-shadow: 0 5px 20px rgba(44, 35, 75, 0.035);
 }
 
 .bloc h2 {
-  font-size: 18px;
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
 }
 
 .bloc small {
   color: var(--muted);
+  font-size: 12px;
 }
+
+/* Photos */
 
 .photos {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .photo-apercu,
 .photo-ajout {
   position: relative;
-  width: 104px;
-  height: 104px;
-  border-radius: 16px;
+  width: 112px;
+  height: 112px;
+  border-radius: 17px;
   overflow: hidden;
+}
+
+.photo-apercu {
+  background: var(--sand-dark);
+  border: 1px solid var(--line);
 }
 
 .photo-apercu img {
@@ -78,29 +133,45 @@
 
 .photo-apercu button {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 26px;
-  height: 26px;
+  top: 7px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
+  background: rgba(41, 36, 58, 0.88);
   color: #fff;
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.photo-apercu button:hover {
+  background: #b42318;
 }
 
 .photo-ajout {
-  border: 2px dashed var(--blue);
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-weight: 700;
+  border: 2px dashed #b8add8;
+  background: var(--mint);
+  color: var(--forest);
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.photo-ajout:hover {
+  background: #e6e0f6;
+  border-color: var(--forest);
+  transform: translateY(-3px);
+}
+
+.photo-ajout span {
+  font-size: 13px;
 }
 
 .photo-ajout input {
@@ -110,17 +181,51 @@
   cursor: pointer;
 }
 
+/* Types de biens */
+
+.formulaire .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.formulaire .chip {
+  border: 1px solid var(--line);
+  background: var(--sand);
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.formulaire .chip:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.formulaire .chip.actif {
+  background: var(--forest);
+  color: #fff;
+  border-color: var(--forest);
+}
+
+/* Champs du formulaire */
+
 .champ {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   flex: 1;
   min-width: 0;
 }
 
 .champ span {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .champ input,
@@ -128,46 +233,82 @@
 .champ textarea {
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--sand);
+  border-radius: 13px;
+  background: #f9f8fc;
+  color: var(--ink);
   padding: 14px 16px;
   outline: 0;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 .champ input,
 .champ select {
-  height: 50px;
+  height: 52px;
   padding-top: 0;
   padding-bottom: 0;
 }
 
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: #a39eaf;
+}
+
 .champ textarea {
   resize: vertical;
+  min-height: 115px;
+  line-height: 1.6;
 }
 
 .champ input:focus,
 .champ select:focus,
 .champ textarea:focus {
-  border-color: var(--blue);
+  border-color: var(--green);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(117, 102, 181, 0.11);
 }
+
+/* Champs côte à côte */
 
 .ligne {
   display: flex;
-  gap: 12px;
+  gap: 15px;
 }
+
+/* Message d'erreur */
 
 .erreur {
   margin: 0;
-  padding: 12px 16px;
-  border-radius: 14px;
+  padding: 14px 17px;
+  border-radius: 13px;
   background: #fde8e8;
+  border: 1px solid #f5caca;
   color: #9b1c1c;
   font-weight: 600;
+  font-size: 14px;
 }
 
+/* Bouton de publication */
+
 .envoyer {
-  height: 56px;
+  min-height: 58px;
+  width: 100%;
+  border-radius: 15px;
   font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(68, 54, 111, 0.16);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.envoyer:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(68, 54, 111, 0.22);
 }
 
 .envoyer:disabled {
@@ -175,20 +316,66 @@
   cursor: wait;
 }
 
+/* Tablettes */
+
+@media (max-width: 820px) {
+  .formulaire {
+    max-width: 700px;
+  }
+
+  .bloc {
+    padding: 22px;
+  }
+}
+
+/* Mobiles */
+
 @media (max-width: 640px) {
   .publier-tete {
-    padding: 16px 0 72px;
-    border-radius: 0 0 24px 24px;
+    padding: 17px 0 78px;
+    border-radius: 0 0 25px 25px;
+  }
+
+  .publier-tete h1 {
+    margin-top: 24px;
+    font-size: 29px;
+  }
+
+  .publier-tete p {
+    font-size: 13px;
+  }
+
+  .formulaire {
+    margin-top: -48px;
+    gap: 15px;
+    padding-bottom: 40px;
+  }
+
+  .bloc {
+    padding: 18px;
+    border-radius: 19px;
+    gap: 15px;
   }
 
   .ligne {
     flex-direction: column;
+    gap: 15px;
   }
 
   .photo-apercu,
   .photo-ajout {
-    width: calc(33.333% - 7px);
+    width: calc(33.333% - 8px);
     height: auto;
     aspect-ratio: 1;
+  }
+
+  .formulaire .chip {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .champ input,
+  .champ select {
+    height: 49px;
   }
 }
