@@ -1,16 +1,37 @@
-# React + Vite
+# Domi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plateforme immobilière pour le Togo : trouver une maison, un chambre-salon,
+une boutique ou un terrain à louer ou à vendre, et publier ses propres annonces.
 
-Currently, two official plugins are available:
+## Pour qui ?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Chercheurs de logement** : parcourir les annonces, filtrer par quartier,
+  type de bien et prix, puis contacter directement le publieur (WhatsApp ou appel).
+- **Propriétaires, agents immobiliers et démarcheurs** : publier leurs biens
+  avec de vraies photos.
 
-## React Compiler
+## Fonctionnalités prévues
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Accueil avec recherche par quartier (Louer / Acheter)
+- Liste des annonces avec filtres
+- Page détail d'une annonce
+- Publication d'une annonce avec upload de photos
+- Badge « Vérifié » pour les publieurs dont l'identité est confirmée
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React + Vite
+- React Router
+- Backend à venir (Django)
+
+## Lancer le projet
+
+    npm install
+    npm run dev
+
+L'application tourne sur http://localhost:5173.
+
+## Statut
+
+Prototype en cours de développement. Le front est construit en premier,
+avec des données de test, avant la connexion au backend.
