@@ -1,11 +1,12 @@
 ﻿import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatPrix } from "../data/annonces";
-import { lireAnnonces } from "../data/store";
+import { lireAnnonces, supprimerAnnonce } from "../data/store";
 import "./Annonce.css";
 
 export default function Annonce() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const annonce = lireAnnonces().find((a) => a.id === Number(id));
   const [indexPhoto, setIndexPhoto] = useState(0);
 
@@ -23,6 +24,15 @@ export default function Annonce() {
 
   const { publieur } = annonce;
   const photo = annonce.photos[indexPhoto];
+
+  const supprimer = () => {
+    if (
+      window.confirm("Supprimer cette annonce ? Cette action est définitive.")
+    ) {
+      supprimerAnnonce(annonce.id);
+      navigate("/annonces");
+    }
+  };
 
   const message = `Bonjour, je suis intéressé(e) par votre annonce sur Domi : ${annonce.titre} (${annonce.quartier}, ${annonce.ville}).`;
   const lienWhatsapp = `https://wa.me/${publieur.telephone}?text=${encodeURIComponent(message)}`;
@@ -161,6 +171,10 @@ export default function Annonce() {
               Appeler
             </a>
           </div>
+
+          <button type="button" className="btn-supprimer" onClick={supprimer}>
+            Supprimer cette annonce
+          </button>
         </div>
       </div>
     </div>

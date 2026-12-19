@@ -19,3 +19,8 @@ export function ajouterAnnonce(donnees) {
   localStorage.setItem(CLE, JSON.stringify([nouvelle, ...lireLocales()]));
   return nouvelle;
 }
+
+export function supprimerAnnonce(id) {
+  const restantes = lireLocales().filter((a) => a.id !== id);
+  localStorage.setItem(CLE, JSON.stringify(restantes));
+}

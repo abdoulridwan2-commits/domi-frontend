@@ -248,3 +248,17 @@
     box-shadow: 0 10px 30px rgba(91, 91, 214, 0.2);
   }
 }
+
+.btn-supprimer {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  font-weight: 700;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.btn-supprimer:hover {
+  text-decoration: underline;
+}
