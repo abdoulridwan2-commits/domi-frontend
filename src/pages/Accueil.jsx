@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { annonces, VILLE } from "../data/annonces";
+import { VILLE } from "../data/annonces";
+import { lireAnnonces } from "../data/store";
 import CarteAnnonce from "../components/CarteAnnonce";
 import "./Accueil.css";
 
@@ -8,6 +9,7 @@ const TYPES = ["Maison", "Chambre-salon", "Boutique", "Terrain"];
 
 export default function Accueil() {
   const navigate = useNavigate();
+  const annonces = lireAnnonces();
   const [operation, setOperation] = useState("louer");
   const [quartier, setQuartier] = useState("");
 
