@@ -1,5 +1,6 @@
 ﻿import { Link, useSearchParams } from "react-router-dom";
-import { annonces, VILLE } from "../data/annonces";
+import { VILLE } from "../data/annonces";
+import { lireAnnonces } from "../data/store";
 import CarteAnnonce from "../components/CarteAnnonce";
 import "./Resultats.css";
 
@@ -19,7 +20,7 @@ const PRIX_MAX = [
   { valeur: "5000000", label: "Jusqu'à 5 000 000 F" },
 ];
 
-// ignore les majuscules et les accents (Agoè = agoe)
+// ignore les majuscules et les accents (Tomdé = tomde)
 const normaliser = (texte) =>
   texte
     .toLowerCase()
@@ -28,6 +29,7 @@ const normaliser = (texte) =>
 
 export default function Resultats() {
   const [params, setParams] = useSearchParams();
+  const annonces = lireAnnonces();
 
   const operation = params.get("operation") || "";
   const type = params.get("type") || "";
@@ -150,15 +152,23 @@ export default function Resultats() {
           <div className="vide">
             <h2>Aucune annonce trouvée</h2>
             <p>
-              Essaie un autre quartier, un autre prix, ou efface les filtres.
+              {annonces.length === 0
+                ? "Il n'y a pas encore d'annonce publiée."
+                : "Essaie un autre quartier, un autre prix, ou efface les filtres."}
             </p>
-            <button
-              type="button"
-              className="btn btn-orange"
-              onClick={reinitialiser}
-            >
-              Voir toutes les annonces
-            </button>
+            {annonces.length === 0 ? (
+              <Link to="/publier" className="btn btn-orange">
+                Publier une annonce
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-orange"
+                onClick={reinitialiser}
+              >
+                Voir toutes les annonces
+              </button>
+            )}
           </div>
         )}
       </section>
