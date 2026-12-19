@@ -3,9 +3,54 @@ import { Link, useNavigate } from "react-router-dom";
 import { VILLE } from "../data/annonces";
 import { lireAnnonces } from "../data/store";
 import CarteAnnonce from "../components/CarteAnnonce";
+import Icone from "../components/Icone";
 import "./Accueil.css";
 
-const TYPES = ["Maison", "Chambre-salon", "Boutique", "Terrain"];
+const TYPES = [
+  { nom: "Maison", icone: "maison" },
+  { nom: "Chambre-salon", icone: "lit" },
+  { nom: "Boutique", icone: "boutique" },
+  { nom: "Terrain", icone: "terrain" },
+];
+
+const ETAPES = [
+  {
+    titre: "Cherche",
+    texte:
+      "Filtre par quartier, type de bien et prix pour trouver ce qui te convient.",
+  },
+  {
+    titre: "Contacte",
+    texte:
+      "Écris au publieur sur WhatsApp ou appelle-le directement, sans intermédiaire.",
+  },
+  {
+    titre: "Visite",
+    texte:
+      "Rencontre le propriétaire, visite le bien et conclus en toute confiance.",
+  },
+];
+
+const RAISONS = [
+  {
+    icone: "verifie",
+    titre: "Publieurs vérifiés",
+    texte:
+      "Chaque professionnel est contrôlé avant de pouvoir publier. Moins d'arnaques, plus de sérieux.",
+  },
+  {
+    icone: "camera",
+    titre: "Photos et vidéos réelles",
+    texte:
+      "Vois le bien tel qu'il est avant de te déplacer, sans mauvaise surprise.",
+  },
+  {
+    icone: "chat",
+    titre: "Contact direct",
+    texte:
+      "Un clic pour écrire sur WhatsApp ou appeler. Pas de formulaire interminable.",
+  },
+];
 
 export default function Accueil() {
   const navigate = useNavigate();
@@ -20,6 +65,8 @@ export default function Accueil() {
     navigate(`/annonces?${params}`);
   };
 
+  const nombre = (type) => annonces.filter((a) => a.type === type).length;
+
   return (
     <div className="accueil">
       <header className="hero">
@@ -33,10 +80,31 @@ export default function Accueil() {
               Publier une annonce
             </Link>
           </div>
+
+          <span className="pastille">
+            <Icone nom="pin" taille={14} />
+            Immobilier à {VILLE}
+          </span>
           <h1>Trouve ton chez-toi à {VILLE}</h1>
           <p>
-            Maisons, chambres-salons, boutiques et terrains à louer ou à vendre.
+            Maisons, chambres-salons, boutiques et terrains à louer ou à vendre,
+            publiés par des professionnels vérifiés.
           </p>
+
+          <ul className="points">
+            <li>
+              <Icone nom="verifie" taille={16} />
+              Annonces vérifiées
+            </li>
+            <li>
+              <Icone nom="camera" taille={16} />
+              Photos et vidéos réelles
+            </li>
+            <li>
+              <Icone nom="chat" taille={16} />
+              Contact direct
+            </li>
+          </ul>
         </div>
       </header>
 
@@ -65,19 +133,26 @@ export default function Accueil() {
           onChange={(e) => setQuartier(e.target.value)}
         />
         <button type="submit" className="btn btn-orange">
+          <Icone nom="recherche" taille={18} />
           Rechercher
         </button>
       </form>
 
       <section className="conteneur section">
-        <div className="types">
+        <div className="categories">
           {TYPES.map((t) => (
             <Link
-              key={t}
-              to={`/annonces?type=${encodeURIComponent(t)}`}
-              className="type"
+              key={t.nom}
+              to={`/annonces?type=${encodeURIComponent(t.nom)}`}
+              className="categorie"
             >
-              {t}
+              <span className="categorie-icone">
+                <Icone nom={t.icone} taille={24} />
+              </span>
+              <strong>{t.nom}</strong>
+              <span>
+                {nombre(t.nom)} annonce{nombre(t.nom) > 1 ? "s" : ""}
+              </span>
             </Link>
           ))}
         </div>
@@ -86,24 +161,76 @@ export default function Accueil() {
       <section className="conteneur section">
         <div className="section-tete">
           <h2>À la une</h2>
-          <Link to="/annonces">Voir tout</Link>
+          <Link to="/annonces" className="voir-tout">
+            Voir tout
+            <Icone nom="fleche" taille={16} />
+          </Link>
         </div>
 
         {annonces.length > 0 ? (
           <div className="grille">
-            {annonces.map((a) => (
+            {annonces.slice(0, 8).map((a) => (
               <CarteAnnonce key={a.id} annonce={a} />
             ))}
           </div>
         ) : (
           <div className="vide-accueil">
             <h3>Aucune annonce pour le moment</h3>
-            <p>Sois le premier à publier un bien à {VILLE}.</p>
+            <p>Les premières annonces arrivent bientôt à {VILLE}.</p>
             <Link to="/publier" className="btn btn-orange">
               Publier une annonce
             </Link>
           </div>
         )}
+      </section>
+
+      <section className="conteneur section">
+        <div className="section-titre">
+          <h2>Comment ça marche</h2>
+          <p>Trois étapes pour trouver ton prochain chez-toi.</p>
+        </div>
+        <div className="etapes">
+          {ETAPES.map((e, i) => (
+            <div key={e.titre} className="etape">
+              <span className="etape-numero">{i + 1}</span>
+              <h3>{e.titre}</h3>
+              <p>{e.texte}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="conteneur section">
+        <div className="section-titre">
+          <h2>Pourquoi Domi</h2>
+          <p>Une plateforme pensée pour la confiance.</p>
+        </div>
+        <div className="raisons">
+          {RAISONS.map((r) => (
+            <div key={r.titre} className="raison">
+              <span className="raison-icone">
+                <Icone nom={r.icone} taille={24} />
+              </span>
+              <h3>{r.titre}</h3>
+              <p>{r.texte}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="conteneur section">
+        <div className="cta">
+          <div>
+            <h2>Propriétaire, agent ou démarcheur ?</h2>
+            <p>
+              Crée ton compte professionnel, fais vérifier ton identité et
+              publie tes biens avec photos et vidéos.
+            </p>
+          </div>
+          <Link to="/publier" className="btn btn-orange">
+            Publier une annonce
+          </Link>
+        </div>
       </section>
     </div>
   );

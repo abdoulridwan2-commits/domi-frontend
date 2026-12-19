@@ -223,3 +223,276 @@
     flex-shrink: 0;
   }
 }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 96px;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -140px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22),
+    transparent 70%
+  );
+}
+
+.hero::after {
+  width: 300px;
+  height: 300px;
+  left: -100px;
+  bottom: -160px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 176, 32, 0.35),
+    transparent 70%
+  );
+}
+
+.hero .conteneur {
+  position: relative;
+  z-index: 1;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 36px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin-top: 16px;
+}
+
+.points {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.points svg {
+  color: var(--orange);
+}
+
+.recherche {
+  box-shadow: var(--shadow-lg);
+}
+
+.recherche .btn {
+  gap: 8px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.categorie {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.categorie:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue);
+}
+
+.categorie span:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.categorie-icone {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voir-tout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section {
+  margin-top: 56px;
+}
+
+.section-tete h2,
+.section-titre h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.5px;
+}
+
+.section-titre {
+  margin-bottom: 24px;
+}
+
+.section-titre p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.etapes,
+.raisons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.etape,
+.raison {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.etape h3,
+.raison h3 {
+  font-size: 18px;
+  margin: 14px 0 8px;
+}
+
+.etape p,
+.raison p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.etape-numero {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-title);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raison-icone {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: #fff;
+  border-radius: 32px;
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.5px;
+}
+
+.cta p {
+  margin: 8px 0 0;
+  max-width: 520px;
+  line-height: 1.6;
+  color: #e8e8ff;
+}
+
+@media (max-width: 900px) {
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .etapes,
+  .raisons {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-bottom: 84px;
+  }
+
+  .pastille {
+    margin-top: 26px;
+  }
+
+  .section {
+    margin-top: 44px;
+  }
+
+  .cta {
+    padding: 28px 22px;
+    border-radius: 24px;
+  }
+
+  .cta .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,53 @@
+.footer {
+  margin-top: 40px;
+  background: #14152a;
+  color: #c9cbe0;
+  border-radius: 32px 32px 0 0;
+  padding: 48px 0 24px;
+}
+
+.footer .logo {
+  color: #fff;
+}
+
+.footer-corps {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-marque p {
+  margin: 12px 0 0;
+  max-width: 380px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.footer-liens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.footer-liens strong {
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.footer-liens a:hover {
+  color: var(--orange);
+}
+
+.footer-bas {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .footer-corps {
+    grid-template-columns: 1fr;
+  }
+}
