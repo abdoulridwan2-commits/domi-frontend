@@ -1,0 +1,66 @@
+.carte {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.carte-photo {
+  position: relative;
+  height: 160px;
+  background: var(--sand-dark);
+}
+
+.carte-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carte-vide {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.carte-prix {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 14px;
+}
+
+.badge-verifie {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #fff;
+  color: #0b5a3d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.carte-infos {
+  padding: 14px 16px;
+}
+.carte-infos h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.carte-infos p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
