@@ -2,11 +2,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { VILLE } from "../data/annonces";
 import { ajouterAnnonce } from "../data/store";
+import { enregistrerVideo } from "../data/videos";
 import "./Publier.css";
 
 const TYPES = ["Maison", "Chambre-salon", "Boutique", "Terrain"];
 const ROLES = ["Propriétaire", "Agent immobilier", "Démarcheur"];
 const MAX_PHOTOS = 5;
+const MAX_VIDEO_MO = 50;
 
 // réduit la photo pour ne pas remplir le stockage du navigateur
 function reduireImage(fichier, max = 1000) {
@@ -50,6 +52,8 @@ export default function Publier() {
     telephone: "",
   });
   const [photos, setPhotos] = useState([]);
+  const [video, setVideo] = useState(null);
+  const [apercuVideo, setApercuVideo] = useState("");
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
 
@@ -78,7 +82,28 @@ export default function Publier() {
   const retirerPhoto = (index) =>
     setPhotos((p) => p.filter((_, i) => i !== index));
 
-  const envoyer = (e) => {
+  const choisirVideo = (e) => {
+    const fichier = e.target.files[0];
+    e.target.value = "";
+    if (!fichier) return;
+    if (!fichier.type.startsWith("video/"))
+      return setErreur("Ce fichier n'est pas une vidéo.");
+    if (fichier.size > MAX_VIDEO_MO * 1024 * 1024)
+      return setErreur(
+        `La vidéo dépasse ${MAX_VIDEO_MO} Mo. Choisis une vidéo plus courte.`,
+      );
+    setErreur("");
+    setVideo(fichier);
+    setApercuVideo(URL.createObjectURL(fichier));
+  };
+
+  const retirerVideo = () => {
+    URL.revokeObjectURL(apercuVideo);
+    setVideo(null);
+    setApercuVideo("");
+  };
+
+  const envoyer = async (e) => {
     e.preventDefault();
     setErreur("");
 
@@ -102,6 +127,7 @@ export default function Publier() {
       prix,
       description: form.description.trim(),
       photos,
+      video: Boolean(video),
       publieur: { nom: form.nom.trim(), role: form.role, telephone },
     };
 
@@ -116,6 +142,13 @@ export default function Publier() {
 
     try {
       const nouvelle = ajouterAnnonce(donnees);
+      if (video) {
+        try {
+          await enregistrerVideo(nouvelle.id, video);
+        } catch {
+          // l'annonce est publiée même si la vidéo n'a pas pu être enregistrée
+        }
+      }
       navigate(`/annonces/${nouvelle.id}`);
     } catch {
       setErreur(
@@ -190,6 +223,29 @@ export default function Publier() {
           <small>
             {photos.length} / {MAX_PHOTOS} photos. La première sera la photo
             principale.
+          </small>
+        </div>
+
+        <div className="bloc">
+          <h2>
+            Vidéo <span className="facultatif">(facultatif)</span>
+          </h2>
+          {apercuVideo ? (
+            <div className="video-apercu">
+              <video src={apercuVideo} controls playsInline />
+              <button type="button" className="lien" onClick={retirerVideo}>
+                Retirer la vidéo
+              </button>
+            </div>
+          ) : (
+            <label className="video-ajout">
+              <input type="file" accept="video/*" onChange={choisirVideo} />
+              <span>+ Ajouter une vidéo du bien</span>
+            </label>
+          )}
+          <small>
+            Une vidéo, {MAX_VIDEO_MO} Mo maximum. Une courte visite filmée
+            rassure les visiteurs.
           </small>
         </div>
 

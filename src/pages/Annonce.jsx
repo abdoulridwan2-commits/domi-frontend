@@ -1,7 +1,8 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatPrix } from "../data/annonces";
 import { lireAnnonces, supprimerAnnonce } from "../data/store";
+import { lireVideo, supprimerVideo } from "../data/videos";
 import "./Annonce.css";
 
 export default function Annonce() {
@@ -9,6 +10,26 @@ export default function Annonce() {
   const navigate = useNavigate();
   const annonce = lireAnnonces().find((a) => a.id === Number(id));
   const [indexPhoto, setIndexPhoto] = useState(0);
+  const [urlVideo, setUrlVideo] = useState(null);
+
+  useEffect(() => {
+    let actif = true;
+    let url;
+    if (annonce?.video) {
+      lireVideo(annonce.id)
+        .then((fichier) => {
+          if (actif && fichier) {
+            url = URL.createObjectURL(fichier);
+            setUrlVideo(url);
+          }
+        })
+        .catch(() => {});
+    }
+    return () => {
+      actif = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [annonce?.id, annonce?.video]);
 
   if (!annonce) {
     return (
@@ -25,11 +46,16 @@ export default function Annonce() {
   const { publieur } = annonce;
   const photo = annonce.photos[indexPhoto];
 
-  const supprimer = () => {
+  const supprimer = async () => {
     if (
       window.confirm("Supprimer cette annonce ? Cette action est définitive.")
     ) {
       supprimerAnnonce(annonce.id);
+      try {
+        await supprimerVideo(annonce.id);
+      } catch {
+        // rien à supprimer
+      }
       navigate("/annonces");
     }
   };
@@ -112,6 +138,13 @@ export default function Annonce() {
                   <img src={src} alt="" />
                 </button>
               ))}
+            </div>
+          )}
+
+          {urlVideo && (
+            <div className="annonce-video">
+              <h2>Vidéo du bien</h2>
+              <video src={urlVideo} controls playsInline preload="metadata" />
             </div>
           )}
         </div>
