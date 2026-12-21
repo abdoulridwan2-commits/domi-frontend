@@ -1,0 +1,35 @@
+.compte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lien-compte {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.lien-compte:hover {
+  color: var(--blue);
+}
+
+.lien-compte.sur-fond {
+  color: #fff;
+}
+
+.lien-compte.sur-fond:hover {
+  color: #fff;
+  opacity: 0.85;
+}
+
+@media (max-width: 520px) {
+  .compte {
+    gap: 8px;
+  }
+}
