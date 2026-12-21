@@ -1,35 +1,46 @@
 ﻿import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatPrix } from "../data/annonces";
-import { lireAnnonces, supprimerAnnonce } from "../data/store";
-import { lireVideo, supprimerVideo } from "../data/videos";
+import { lireAnnonce, supprimerAnnonce } from "../api";
+import { useAuth } from "../auth";
 import "./Annonce.css";
+
+// Le numéro est enregistré sans indicatif : on ajoute celui du Togo (228)
+const avecIndicatif = (tel) => (tel.length === 8 ? `228${tel}` : tel);
 
 export default function Annonce() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const annonce = lireAnnonces().find((a) => a.id === Number(id));
-  const [indexPhoto, setIndexPhoto] = useState(0);
-  const [urlVideo, setUrlVideo] = useState(null);
+  const { publieur: moi } = useAuth();
+
+  const [etat, setEtat] = useState({ id: null, annonce: null });
+  const [photoChoisie, setPhotoChoisie] = useState({ id: null, index: 0 });
+
+  const chargement = etat.id !== id;
+  const annonce = etat.id === id ? etat.annonce : null;
+  const indexPhoto = photoChoisie.id === id ? photoChoisie.index : 0;
 
   useEffect(() => {
     let actif = true;
-    let url;
-    if (annonce?.video) {
-      lireVideo(annonce.id)
-        .then((fichier) => {
-          if (actif && fichier) {
-            url = URL.createObjectURL(fichier);
-            setUrlVideo(url);
-          }
-        })
-        .catch(() => {});
-    }
+    lireAnnonce(id)
+      .then((a) => {
+        if (actif) setEtat({ id, annonce: a });
+      })
+      .catch(() => {
+        if (actif) setEtat({ id, annonce: null });
+      });
     return () => {
       actif = false;
-      if (url) URL.revokeObjectURL(url);
     };
-  }, [annonce?.id, annonce?.video]);
+  }, [id]);
+
+  if (chargement) {
+    return (
+      <div className="conteneur annonce-introuvable">
+        <p>Chargement de l'annonce…</p>
+      </div>
+    );
+  }
 
   if (!annonce) {
     return (
@@ -45,24 +56,25 @@ export default function Annonce() {
 
   const { publieur } = annonce;
   const photo = annonce.photos[indexPhoto];
+  const estProprietaire = moi && moi.telephone === publieur.telephone;
 
   const supprimer = async () => {
     if (
       window.confirm("Supprimer cette annonce ? Cette action est définitive.")
     ) {
-      supprimerAnnonce(annonce.id);
       try {
-        await supprimerVideo(annonce.id);
-      } catch {
-        // rien à supprimer
+        await supprimerAnnonce(annonce.id);
+        navigate("/annonces");
+      } catch (err) {
+        window.alert(err.message);
       }
-      navigate("/annonces");
     }
   };
 
+  const numero = avecIndicatif(publieur.telephone);
   const message = `Bonjour, je suis intéressé(e) par votre annonce sur Domi : ${annonce.titre} (${annonce.quartier}, ${annonce.ville}).`;
-  const lienWhatsapp = `https://wa.me/${publieur.telephone}?text=${encodeURIComponent(message)}`;
-  const lienAppel = `tel:+${publieur.telephone}`;
+  const lienWhatsapp = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+  const lienAppel = `tel:+${numero}`;
 
   const caracteristiques = [];
   if (annonce.chambres)
@@ -133,7 +145,7 @@ export default function Annonce() {
                   type="button"
                   aria-label={`Photo ${i + 1}`}
                   className={i === indexPhoto ? "actif" : ""}
-                  onClick={() => setIndexPhoto(i)}
+                  onClick={() => setPhotoChoisie({ id, index: i })}
                 >
                   <img src={src} alt="" />
                 </button>
@@ -141,10 +153,15 @@ export default function Annonce() {
             </div>
           )}
 
-          {urlVideo && (
+          {annonce.video && (
             <div className="annonce-video">
               <h2>Vidéo du bien</h2>
-              <video src={urlVideo} controls playsInline preload="metadata" />
+              <video
+                src={annonce.video}
+                controls
+                playsInline
+                preload="metadata"
+              />
             </div>
           )}
         </div>
@@ -205,9 +222,11 @@ export default function Annonce() {
             </a>
           </div>
 
-          <button type="button" className="btn-supprimer" onClick={supprimer}>
-            Supprimer cette annonce
-          </button>
+          {estProprietaire && (
+            <button type="button" className="btn-supprimer" onClick={supprimer}>
+              Supprimer cette annonce
+            </button>
+          )}
         </div>
       </div>
     </div>

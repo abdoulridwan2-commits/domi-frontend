@@ -1,7 +1,8 @@
 ﻿import { Link, useSearchParams } from "react-router-dom";
 import { VILLE } from "../data/annonces";
-import { lireAnnonces } from "../data/store";
+import { useAnnonces } from "../data/useAnnonces";
 import CarteAnnonce from "../components/CarteAnnonce";
+import BoutonsCompte from "../components/BoutonsCompte";
 import "./Resultats.css";
 
 const OPERATIONS = [
@@ -29,7 +30,7 @@ const normaliser = (texte) =>
 
 export default function Resultats() {
   const [params, setParams] = useSearchParams();
-  const annonces = lireAnnonces();
+  const { annonces, chargement, erreur } = useAnnonces();
 
   const operation = params.get("operation") || "";
   const type = params.get("type") || "";
@@ -65,9 +66,11 @@ export default function Resultats() {
               Domi
               <i />
             </Link>
-            <Link to="/publier" className="btn btn-orange">
-              Publier une annonce
-            </Link>
+            <BoutonsCompte
+              classePublier="btn btn-orange"
+              libellePublier="Publier une annonce"
+              surFond
+            />
           </div>
           <h1>Annonces à {VILLE}</h1>
         </div>
@@ -131,45 +134,58 @@ export default function Resultats() {
       </div>
 
       <section className="conteneur liste">
-        <div className="liste-tete">
-          <p>
-            {resultats.length} annonce{resultats.length > 1 ? "s" : ""}
-          </p>
-          {filtresActifs && (
-            <button type="button" className="lien" onClick={reinitialiser}>
-              Effacer les filtres
-            </button>
-          )}
-        </div>
-
-        {resultats.length > 0 ? (
-          <div className="grille">
-            {resultats.map((a) => (
-              <CarteAnnonce key={a.id} annonce={a} />
-            ))}
+        {chargement ? (
+          <div className="vide">
+            <p>Chargement des annonces…</p>
+          </div>
+        ) : erreur ? (
+          <div className="vide">
+            <h2>Oups</h2>
+            <p>{erreur}</p>
           </div>
         ) : (
-          <div className="vide">
-            <h2>Aucune annonce trouvée</h2>
-            <p>
-              {annonces.length === 0
-                ? "Il n'y a pas encore d'annonce publiée."
-                : "Essaie un autre quartier, un autre prix, ou efface les filtres."}
-            </p>
-            {annonces.length === 0 ? (
-              <Link to="/publier" className="btn btn-orange">
-                Publier une annonce
-              </Link>
+          <>
+            <div className="liste-tete">
+              <p>
+                {resultats.length} annonce{resultats.length > 1 ? "s" : ""}
+              </p>
+              {filtresActifs && (
+                <button type="button" className="lien" onClick={reinitialiser}>
+                  Effacer les filtres
+                </button>
+              )}
+            </div>
+
+            {resultats.length > 0 ? (
+              <div className="grille">
+                {resultats.map((a) => (
+                  <CarteAnnonce key={a.id} annonce={a} />
+                ))}
+              </div>
             ) : (
-              <button
-                type="button"
-                className="btn btn-orange"
-                onClick={reinitialiser}
-              >
-                Voir toutes les annonces
-              </button>
+              <div className="vide">
+                <h2>Aucune annonce trouvée</h2>
+                <p>
+                  {annonces.length === 0
+                    ? "Il n'y a pas encore d'annonce publiée."
+                    : "Essaie un autre quartier, un autre prix, ou efface les filtres."}
+                </p>
+                {annonces.length === 0 ? (
+                  <Link to="/publier" className="btn btn-orange">
+                    Publier une annonce
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-orange"
+                    onClick={reinitialiser}
+                  >
+                    Voir toutes les annonces
+                  </button>
+                )}
+              </div>
             )}
-          </div>
+          </>
         )}
       </section>
     </div>

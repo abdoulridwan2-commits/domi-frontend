@@ -1,8 +1,9 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { VILLE } from "../data/annonces";
-import { lireAnnonces } from "../data/store";
+import { useAnnonces } from "../data/useAnnonces";
 import CarteAnnonce from "../components/CarteAnnonce";
+import BoutonsCompte from "../components/BoutonsCompte";
 import Icone from "../components/Icone";
 import "./Accueil.css";
 
@@ -54,7 +55,7 @@ const RAISONS = [
 
 export default function Accueil() {
   const navigate = useNavigate();
-  const annonces = lireAnnonces();
+  const { annonces, chargement, erreur } = useAnnonces();
 
   const [operation, setOperation] = useState("louer");
   const [quartier, setQuartier] = useState("");
@@ -89,10 +90,7 @@ export default function Accueil() {
             <a href="#comment-ca-marche">Comment ça marche</a>
           </nav>
 
-          <Link to="/publier" className="btn btn-principal">
-            Déposer une annonce
-            <Icone nom="fleche" taille={17} />
-          </Link>
+          <BoutonsCompte />
         </div>
       </header>
 
@@ -244,7 +242,16 @@ export default function Accueil() {
           </Link>
         </div>
 
-        {annonces.length > 0 ? (
+        {chargement ? (
+          <div className="vide-accueil">
+            <p>Chargement des annonces…</p>
+          </div>
+        ) : erreur ? (
+          <div className="vide-accueil">
+            <h3>Oups</h3>
+            <p>{erreur}</p>
+          </div>
+        ) : annonces.length > 0 ? (
           <div className="grille">
             {annonces.slice(0, 8).map((a) => (
               <CarteAnnonce key={a.id} annonce={a} />

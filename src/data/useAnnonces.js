@@ -2,34 +2,36 @@ import { useEffect, useState } from "react";
 import { listerAnnonces } from "../api";
 
 export function useAnnonces(filtres = {}) {
-  const [annonces, setAnnonces] = useState([]);
-  const [chargement, setChargement] = useState(true);
-  const [erreur, setErreur] = useState("");
-
   const cle = JSON.stringify(filtres);
+  const [resultat, setResultat] = useState({
+    cle: null,
+    annonces: [],
+    erreur: "",
+  });
 
   useEffect(() => {
     let actif = true;
-    setChargement(true);
     listerAnnonces(JSON.parse(cle))
       .then((donnees) => {
-        if (!actif) return;
-        setAnnonces(donnees);
-        setErreur("");
+        if (actif) setResultat({ cle, annonces: donnees, erreur: "" });
       })
       .catch(() => {
         if (actif)
-          setErreur(
-            "Impossible de charger les annonces. Réessaie dans un instant.",
-          );
-      })
-      .finally(() => {
-        if (actif) setChargement(false);
+          setResultat({
+            cle,
+            annonces: [],
+            erreur:
+              "Impossible de charger les annonces. Réessaie dans un instant.",
+          });
       });
     return () => {
       actif = false;
     };
   }, [cle]);
 
-  return { annonces, chargement, erreur };
+  return {
+    annonces: resultat.annonces,
+    chargement: resultat.cle !== cle,
+    erreur: resultat.erreur,
+  };
 }
