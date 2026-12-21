@@ -1,40 +1,55 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { VILLE } from "../data/annonces";
-import { ajouterAnnonce } from "../data/store";
-import { enregistrerVideo } from "../data/videos";
+import { creerAnnonce } from "../api";
+import { useAuth } from "../auth";
+import "./Auth.css";
 import "./Publier.css";
 
 const TYPES = ["Maison", "Chambre-salon", "Boutique", "Terrain"];
-const ROLES = ["Propriétaire", "Agent immobilier", "Démarcheur"];
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 8;
 const MAX_VIDEO_MO = 50;
 
-// réduit la photo pour ne pas remplir le stockage du navigateur
-function reduireImage(fichier, max = 1000) {
+// réduit la photo avant l'envoi (plus rapide sur mobile)
+function reduireImage(fichier, max = 1600) {
   return new Promise((resolve, reject) => {
-    const lecteur = new FileReader();
-    lecteur.onerror = reject;
-    lecteur.onload = () => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        const ratio = Math.min(1, max / Math.max(img.width, img.height));
-        const largeur = Math.round(img.width * ratio);
-        const hauteur = Math.round(img.height * ratio);
-        const canvas = document.createElement("canvas");
-        canvas.width = largeur;
-        canvas.height = hauteur;
-        canvas.getContext("2d").drawImage(img, 0, 0, largeur, hauteur);
-        resolve(canvas.toDataURL("image/jpeg", 0.7));
-      };
-      img.src = lecteur.result;
+    const url = URL.createObjectURL(fichier);
+    const img = new Image();
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("image illisible"));
     };
-    lecteur.readAsDataURL(fichier);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const ratio = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * ratio);
+      canvas.height = Math.round(img.height * ratio);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (blob) =>
+          blob
+            ? resolve(new File([blob], "photo.jpg", { type: "image/jpeg" }))
+            : reject(new Error("image illisible")),
+        "image/jpeg",
+        0.8,
+      );
+    };
+    img.src = url;
   });
 }
 
-export default function Publier() {
+// extrait un message lisible d'une erreur de l'API
+function messageErreur(err) {
+  const champs = err.champs;
+  if (champs && typeof champs === "object" && !champs.detail) {
+    const premier = Object.values(champs)[0];
+    return Array.isArray(premier) ? premier[0] : String(premier);
+  }
+  return err.message;
+}
+
+function Formulaire() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
     operation: "louer",
@@ -47,15 +62,13 @@ export default function Publier() {
     superficie: "",
     titreFoncier: "",
     description: "",
-    nom: "",
-    role: "Propriétaire",
-    telephone: "",
   });
-  const [photos, setPhotos] = useState([]);
+  const [photos, setPhotos] = useState([]); // { fichier, apercu }
   const [video, setVideo] = useState(null);
   const [apercuVideo, setApercuVideo] = useState("");
   const [erreur, setErreur] = useState("");
-  const [chargement, setChargement] = useState(false);
+  const [preparation, setPreparation] = useState(false);
+  const [envoi, setEnvoi] = useState(false);
 
   const maj = (cle, valeur) => setForm((f) => ({ ...f, [cle]: valeur }));
 
@@ -69,18 +82,27 @@ export default function Publier() {
     );
     e.target.value = "";
     if (fichiers.length === 0) return;
-    setChargement(true);
+    setErreur("");
+    setPreparation(true);
     try {
-      const nouvelles = await Promise.all(fichiers.map((f) => reduireImage(f)));
-      setPhotos((p) => [...p, ...nouvelles]);
+      const reduites = await Promise.all(fichiers.map((f) => reduireImage(f)));
+      setPhotos((p) => [
+        ...p,
+        ...reduites.map((fichier) => ({
+          fichier,
+          apercu: URL.createObjectURL(fichier),
+        })),
+      ]);
     } catch {
       setErreur("Une photo n'a pas pu être lue. Essaie avec une autre image.");
     }
-    setChargement(false);
+    setPreparation(false);
   };
 
-  const retirerPhoto = (index) =>
+  const retirerPhoto = (index) => {
+    URL.revokeObjectURL(photos[index].apercu);
     setPhotos((p) => p.filter((_, i) => i !== index));
+  };
 
   const choisirVideo = (e) => {
     const fichier = e.target.files[0];
@@ -108,52 +130,38 @@ export default function Publier() {
     setErreur("");
 
     const prix = Number(form.prix.replace(/\s/g, ""));
-    const chiffres = form.telephone.replace(/\D/g, "");
 
     if (photos.length === 0)
       return setErreur("Ajoute au moins une photo du bien.");
     if (!prix || prix <= 0) return setErreur("Indique un prix valide.");
-    if (chiffres.length < 8)
-      return setErreur("Indique un numéro de téléphone valide.");
 
-    const telephone = chiffres.length === 8 ? `228${chiffres}` : chiffres;
-
-    const donnees = {
-      titre: form.titre.trim(),
-      type: form.type,
-      operation: form.operation,
-      quartier: form.quartier.trim(),
-      ville: VILLE,
-      prix,
-      description: form.description.trim(),
-      photos,
-      video: Boolean(video),
-      publieur: { nom: form.nom.trim(), role: form.role, telephone },
-    };
+    const donnees = new FormData();
+    donnees.append("titre", form.titre.trim());
+    donnees.append("type", form.type);
+    donnees.append("operation", form.operation);
+    donnees.append("quartier", form.quartier.trim());
+    donnees.append("prix", String(prix));
+    donnees.append("description", form.description.trim());
 
     if (aDesPieces) {
-      if (form.chambres) donnees.chambres = Number(form.chambres);
-      if (form.douches) donnees.douches = Number(form.douches);
+      if (form.chambres) donnees.append("chambres", form.chambres);
+      if (form.douches) donnees.append("douches", form.douches);
     }
     if (estTerrain) {
-      if (form.superficie) donnees.superficie = Number(form.superficie);
-      if (form.titreFoncier) donnees.titreFoncier = form.titreFoncier;
+      if (form.superficie) donnees.append("superficie", form.superficie);
+      if (form.titreFoncier) donnees.append("titre_foncier", form.titreFoncier);
     }
 
+    photos.forEach((p) => donnees.append("photos", p.fichier));
+    if (video) donnees.append("video", video);
+
+    setEnvoi(true);
     try {
-      const nouvelle = ajouterAnnonce(donnees);
-      if (video) {
-        try {
-          await enregistrerVideo(nouvelle.id, video);
-        } catch {
-          // l'annonce est publiée même si la vidéo n'a pas pu être enregistrée
-        }
-      }
+      const nouvelle = await creerAnnonce(donnees);
       navigate(`/annonces/${nouvelle.id}`);
-    } catch {
-      setErreur(
-        "Espace plein dans le navigateur. Retire une photo et réessaie.",
-      );
+    } catch (err) {
+      setErreur(messageErreur(err));
+      setEnvoi(false);
     }
   };
 
@@ -196,9 +204,9 @@ export default function Publier() {
         <div className="bloc">
           <h2>Photos</h2>
           <div className="photos">
-            {photos.map((src, i) => (
-              <div key={i} className="photo-apercu">
-                <img src={src} alt={`Photo ${i + 1}`} />
+            {photos.map((p, i) => (
+              <div key={p.apercu} className="photo-apercu">
+                <img src={p.apercu} alt={`Photo ${i + 1}`} />
                 <button
                   type="button"
                   aria-label={`Retirer la photo ${i + 1}`}
@@ -216,7 +224,7 @@ export default function Publier() {
                   multiple
                   onChange={ajouterPhotos}
                 />
-                <span>{chargement ? "Chargement…" : "+ Ajouter"}</span>
+                <span>{preparation ? "Chargement…" : "+ Ajouter"}</span>
               </label>
             )}
           </div>
@@ -359,52 +367,89 @@ export default function Publier() {
           </label>
         </div>
 
-        <div className="bloc">
-          <h2>Tes coordonnées</h2>
-          <div className="ligne">
-            <label className="champ">
-              <span>Nom</span>
-              <input
-                required
-                placeholder="Ex. Kodjo M."
-                value={form.nom}
-                onChange={(e) => maj("nom", e.target.value)}
-              />
-            </label>
-            <label className="champ">
-              <span>Tu es</span>
-              <select
-                value={form.role}
-                onChange={(e) => maj("role", e.target.value)}
-              >
-                {ROLES.map((r) => (
-                  <option key={r}>{r}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <label className="champ">
-            <span>Téléphone / WhatsApp</span>
-            <input
-              required
-              inputMode="tel"
-              placeholder="Ex. 90 00 00 00"
-              value={form.telephone}
-              onChange={(e) => maj("telephone", e.target.value)}
-            />
-          </label>
-        </div>
-
         {erreur && <p className="erreur">{erreur}</p>}
 
         <button
           type="submit"
           className="btn btn-orange envoyer"
-          disabled={chargement}
+          disabled={preparation || envoi}
         >
-          Publier l'annonce
+          {envoi ? "Envoi en cours…" : "Publier l'annonce"}
         </button>
+        {envoi && video && (
+          <small>
+            La vidéo peut prendre un moment à envoyer, ne ferme pas la page.
+          </small>
+        )}
       </form>
     </div>
   );
+}
+
+export default function Publier() {
+  const { publieur, chargement } = useAuth();
+
+  if (chargement) {
+    return (
+      <main className="auth">
+        <div className="auth-carte">
+          <p className="auth-sous">Chargement…</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!publieur) {
+    return (
+      <main className="auth">
+        <div className="auth-carte apparition">
+          <Link to="/" className="auth-retour">
+            ← Retour à l'accueil
+          </Link>
+          <h1>Publier une annonce</h1>
+          <p className="auth-sous">
+            Pour garantir des annonces fiables, seuls les publieurs vérifiés
+            peuvent déposer un bien. Connecte-toi ou crée ton compte.
+          </p>
+          <Link to="/connexion" className="auth-bouton auth-lien">
+            Se connecter
+          </Link>
+          <p className="auth-bas">
+            Pas encore de compte ?{" "}
+            <Link to="/inscription">Créer un compte</Link>
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  if (publieur.statut !== "approuve") {
+    const suspendu = publieur.statut === "suspendu";
+    return (
+      <main className="auth">
+        <div className="auth-carte apparition">
+          <Link to="/" className="auth-retour">
+            ← Retour à l'accueil
+          </Link>
+          <h1>{suspendu ? "Compte suspendu" : "Compte en attente"}</h1>
+          <p className="auth-sous">
+            {suspendu
+              ? "Ton compte est suspendu. Contacte l'équipe Domi pour en savoir plus."
+              : "Ton compte est en cours de vérification par l'équipe Domi. Tu pourras publier dès qu'il sera approuvé."}
+          </p>
+          {!suspendu && (
+            <button
+              type="button"
+              className="auth-bouton"
+              onClick={() => window.location.reload()}
+            >
+              Actualiser mon statut
+            </button>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  return <Formulaire />;
 }
