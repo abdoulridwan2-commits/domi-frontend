@@ -4,6 +4,8 @@ import Accueil from "./pages/Accueil";
 import Resultats from "./pages/Resultats";
 import Annonce from "./pages/Annonce";
 import Publier from "./pages/Publier";
+import Connexion from "./pages/Connexion";
+import Inscription from "./pages/Inscription";
 import Footer from "./components/Footer";
 
 function RetourEnHaut() {
@@ -23,6 +25,8 @@ export default function App() {
         <Route path="/annonces" element={<Resultats />} />
         <Route path="/annonces/:id" element={<Annonce />} />
         <Route path="/publier" element={<Publier />} />
+        <Route path="/connexion" element={<Connexion />} />
+        <Route path="/inscription" element={<Inscription />} />
       </Routes>
       <Footer />
     </>
