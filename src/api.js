@@ -29,6 +29,13 @@ async function requete(chemin, options = {}) {
   return donnees;
 }
 
+// Adapte une annonce de l'API au format utilisé par les composants
+const adapter = (a) => ({
+  ...a,
+  verifie: a.publieur?.verifie ?? false,
+  titreFoncier: a.titre_foncier,
+});
+
 export const inscription = (formData) =>
   requete("/api/comptes/inscription/", { method: "POST", body: formData });
 
@@ -41,14 +48,16 @@ export const connexion = (telephone, mot_de_passe) =>
 
 export const moi = () => requete("/api/comptes/moi/");
 
-export const listerAnnonces = (filtres = {}) => {
+export const listerAnnonces = async (filtres = {}) => {
   const params = new URLSearchParams(
     Object.entries(filtres).filter(([, v]) => v),
   );
-  return requete(`/api/annonces/?${params}`);
+  const donnees = await requete(`/api/annonces/?${params}`);
+  return donnees.map(adapter);
 };
 
-export const lireAnnonce = (id) => requete(`/api/annonces/${id}/`);
+export const lireAnnonce = async (id) =>
+  adapter(await requete(`/api/annonces/${id}/`));
 
 export const creerAnnonce = (formData) =>
   requete("/api/annonces/", { method: "POST", body: formData });
